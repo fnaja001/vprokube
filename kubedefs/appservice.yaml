@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: vproapp-service
+spec:
+  type: ClusterIP
+  selector:
+    app: vproapp # Matches the labels on your target pods
+  ports:
+    - protocol: TCP
+      port: 8080         # Port accessible within the cluster
+      targetPort: vproapp-port # Actual port the container is listening on
